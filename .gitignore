@@ -1,0 +1,10 @@
+/runs/
+/results/
+.venv/
+.venv-blueprint/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+/.claude/

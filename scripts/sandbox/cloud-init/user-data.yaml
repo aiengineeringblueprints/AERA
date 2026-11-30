@@ -1,0 +1,18 @@
+#cloud-config
+# First boot of the golden image build. Boots of the sealed image must not change it: no package
+# upgrade, unattended-upgrades removed. Two users separate the harness from the agent (isolation
+# contract I4): "aera" runs the pipeline and the grader, "agent" runs the agent CLI.
+package_update: false
+package_upgrade: false
+users:
+  - name: aera
+    groups: [docker]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys: ["__AERA_SSH_PUBKEY__"]
+  - name: agent
+    groups: [docker]
+    shell: /bin/bash
+runcmd:
+  - [apt-get, purge, -y, unattended-upgrades]
+  - [chmod, "0711", /home/aera]

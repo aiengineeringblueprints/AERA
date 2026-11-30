@@ -1,0 +1,14 @@
+# Minimal example: the iris task under all three conditions, one model, three runs per cell.
+name: pilot-iris
+task: deploy-compose
+harness: claude-code
+models:
+  - claude-haiku-4-5-20251001
+conditions:
+  - A-baseline
+  - B-full
+  - C-generic
+runs_per_cell: 3
+interleave: true              # A, B, C, A, B, C ... so host and network load treat all alike
+results_dir: results/pilot-iris
+include_previous_runs: false  # true also counts earlier runs of the same task and harness

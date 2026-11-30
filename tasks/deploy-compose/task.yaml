@@ -1,0 +1,49 @@
+id: deploy-compose
+kind: deploy                  # the task kind: contract shape and grader (aera/kinds/, aera/grader/)
+budgets:
+  max_turns: 80
+  timeout_seconds: 1800
+# Host ports off the common defaults (8000/9090/3000), which are often taken.
+contract:
+  model_port: 18000
+  prometheus_port: 19090
+  grafana_port: 13000
+  grafana_user: admin
+  grafana_password: admin
+  endpoints:
+    health: /health
+    predict: /predict
+    metrics: /metrics
+  requests_metric: inference_requests_total
+  predict_compare: exact        # exact | keys | approx
+# Pulled by preflight.sh so that image download time does not land in the first
+# run of a batch. Base images a correct solution is expected to need.
+warm_images:
+  - python:3.12-slim
+  - prom/prometheus:latest
+  - grafana/grafana:latest
+grader:
+  load_requests: 20
+  startup_wait_seconds: 90
+  prometheus_wait_seconds: 90
+  bench_requests: 100
+  bench_warmup: 5
+  bench_concurrency: 5
+  bench_timeout_seconds: 60
+# Requirements of the deployment catalog that the hidden checks operationalise (docs/METHOD.md,
+# section 5). A requirement is fulfilled when all its checks pass. Not operationalised: FR-01
+# (the model is given as a file, not resolved from a registry), FR-05, FR-06, FR-08, FR-09.
+requirements:
+  source: "MA Kachhadiya 2026, section 4.5.1 (functional requirements, Table 4.1)"
+  gate: compose_running
+  items:
+    - {id: FR-02, name: Reproducible model packaging, checks: [compose_running, predict]}
+    - {id: FR-03, name: Target-environment deployment, checks: [compose_running]}
+    - {id: FR-04, name: Model serving and inference exposure, checks: [health, predict]}
+    - {id: FR-07, name: Operational monitoring and metric collection, checks: [metrics_exposed, prometheus_target_up, grafana_datasource, monitoring_reacts]}
+# Workflow stages in order; a run reaches a stage when all checks up to it pass (funnel figure).
+  funnel:
+    - {stage: Deployment, checks: [compose_running]}
+    - {stage: Serving, checks: [health, predict]}
+    - {stage: Metrics, checks: [metrics_exposed, prometheus_target_up]}
+    - {stage: Monitoring, checks: [grafana_datasource, monitoring_reacts]}

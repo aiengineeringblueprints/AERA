@@ -1,0 +1,12 @@
+# Pipeline check without an agent: fake harness, one run per cell.
+name: smoke-fake
+task: deploy-compose
+harness: fake
+models:
+  - fake
+conditions:
+  - A-baseline
+  - B-full
+runs_per_cell: 1
+interleave: true
+results_dir: results/smoke-fake

@@ -1,0 +1,3 @@
+# The blueprint copy under blueprint/ carries its own dvc.yaml (small-data variant). Keep DVC in an
+# agent's own pipeline from discovering it: the copy is reference material, not part of the project.
+blueprint/

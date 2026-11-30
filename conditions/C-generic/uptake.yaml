@@ -1,0 +1,4 @@
+# What counts as reading this condition's material (aera/analysis/uptake.py): the guide under
+# docs/ and the skill. The guide has no code, so nothing counts as "using" it.
+material_dirs: [docs/]
+distinctive_scripts: []

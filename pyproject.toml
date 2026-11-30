@@ -1,0 +1,54 @@
+[project]
+name = "aera"
+version = "0.1.0"
+description = "AERA: agent-based evaluation of reference architectures and blueprints"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32,<3",
+    "PyYAML>=6,<7",
+    "pandas>=2.2,<3",
+    "scipy>=1.13,<2",
+    "matplotlib>=3.9,<4",
+    "tabulate>=0.9,<1",
+]
+
+[project.optional-dependencies]
+fixture = ["scikit-learn>=1.5,<2", "joblib>=1.4,<2", "numpy>=1.26,<3", "pillow>=10,<13"]
+
+[project.scripts]
+aera-grade = "aera.grader.run:main"
+aera-bench = "aera.grader.bench:main"
+aera-extract = "aera.analysis.extract:main"
+aera-aggregate = "aera.analysis.aggregate:main"
+aera-stats = "aera.analysis.stats:main"
+aera-html = "aera.analysis.html_report:main"
+aera-usage = "aera.analysis.usage:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "types-requests", "pandas-stubs"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aera"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+# conditions/*/overlay/blueprint/ is a verbatim snapshot of the blueprint repository
+# (scripts/snapshot_blueprint.sh). It is agent input, not framework code, and must
+# stay byte-identical to the snapshotted commit, so it is not linted here.
+extend-exclude = ["conditions/*/overlay/blueprint"]
+
+[tool.ruff.lint]
+# EXE002 (executable but no shebang) fires on every file of a checkout on a filesystem that
+# reports all files as executable (NTFS, exFAT), which says nothing about the code.
+ignore = ["EXE002"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

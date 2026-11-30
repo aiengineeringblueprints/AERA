@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use AERA, please cite the software and the paper it accompanies."
+type: software
+title: "AERA: Agent-Based Evaluation of Reference Architectures and Blueprints"
+abstract: >-
+  AERA measures whether a reference architecture helps a coding agent accomplish a task of
+  its domain. The same task runs with and without the architecture's material in the agent's
+  workspace, a hidden contract test grades the result, and the analysis compares the
+  conditions on success, fulfilled requirements, turns, tokens, cost and time.
+authors:
+  - family-names: Weeger
+    given-names: Nicolas
+  - family-names: Kachhadiya
+    given-names: Pradip
+  - family-names: Kistowski
+    name-particle: von
+    given-names: Jóakim
+  - family-names: Stiehl
+    given-names: Annika
+  - family-names: Geißelsöder
+    given-names: Stefan
+  # Author list is provisional; add orcid and affiliation per author once it is final.
+version: 0.1.0
+# date-released: "2026-12-01"   # set when v0.1.0 is tagged
+license: MIT
+repository-code: "https://github.com/aiengineeringblueprints/AERA"
+keywords:
+  - reference architecture
+  - blueprint
+  - coding agents
+  - empirical software engineering
+  - evaluation
+  - MLOps
+references:
+  - type: software
+    title: "MLOps blueprint, release aera-evaluated-r1"
+    doi: 10.5281/zenodo.24515075
+    url: "https://github.com/aiengineeringblueprints/mlops_blueprint"
+    authors:
+      - name: "AI Engineering Blueprints"
+  - type: data
+    title: "AERA replication package"
+    doi: 10.5281/zenodo.24516418
+    authors:
+      - family-names: Weeger
+        given-names: Nicolas
+# Once the paper has a venue and DOI, add it as preferred-citation:
+# preferred-citation:
+#   type: conference-paper
+#   title: "AERA: Agent-Based Evaluation of Reference Architectures and Blueprints"
+#   authors: [...]
+#   collection-title: ""
+#   year: 2027
+#   doi: ""

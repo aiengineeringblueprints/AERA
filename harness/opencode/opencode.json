@@ -1,0 +1,84 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "autoupdate": false,
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenAI-compatible server (for example vLLM)",
+      "options": {
+        "baseURL": "{env:AERA_LOCAL_BASE_URL}",
+        "apiKey": "{env:AERA_LOCAL_API_KEY}"
+      },
+      "models": {
+        "my-model": {
+          "name": "Replace with the served model name",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "tool_call": true
+        }
+      }
+    }
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      "~/.config/aera/**": "deny",
+      "/home/*/.config/aera/**": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "~/.config/aera/**": "deny",
+      "/home/*/.config/aera/**": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "docker system prune*": "deny",
+      "docker container prune*": "deny",
+      "docker image prune*": "deny",
+      "docker network prune*": "deny",
+      "docker volume prune*": "deny",
+      "docker builder prune*": "deny",
+      "docker buildx prune*": "deny",
+      "docker buildx create*": "deny",
+      "docker stop *": "deny",
+      "docker rm *": "deny",
+      "docker rmi *": "deny",
+      "docker image rm *": "deny",
+      "docker volume rm *": "deny",
+      "docker network rm *": "deny",
+      "docker kill *": "deny",
+      "docker restart *": "deny",
+      "docker exec *": "deny",
+      "docker cp *": "deny",
+      "docker container *": "deny",
+      "docker compose -p *": "deny",
+      "docker compose --project-name *": "deny",
+      "docker compose -f /*": "deny",
+      "docker compose -f ..*": "deny",
+      "docker compose --file /*": "deny",
+      "docker compose --file ..*": "deny",
+      "docker-compose *": "deny",
+      "sudo *": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf ~*": "deny",
+      "*/.config/aera/*": "deny",
+      "aws *": "deny",
+      "killall *": "deny",
+      "pkill *": "deny",
+      "kill -1*": "deny",
+      "kill -9 -1*": "deny",
+      "kill -KILL -1*": "deny",
+      "kill -- -1*": "deny",
+      "tmux *": "deny",
+      "screen *": "deny",
+      "systemctl *": "deny",
+      "loginctl *": "deny",
+      "shutdown *": "deny",
+      "reboot *": "deny",
+      "poweroff *": "deny"
+    }
+  }
+}

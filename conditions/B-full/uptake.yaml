@@ -1,0 +1,20 @@
+# What counts as reading or using this condition's material (aera/analysis/uptake.py).
+material_dirs: [blueprint/]
+# Scripts an agent's own code would not be called; running one of them is blueprint code use.
+distinctive_scripts:
+  - setup_lakefs.py
+  - prepare_lakefs_branch.py
+  - commit_lakefs.py
+  - champion_validation.py
+  - mlflow_registry.py
+  - export_champion.py
+  - train_seitlich.py
+  - s3_bucket.py
+  - data_augmentation.py
+  - load_and_preprocess.py
+  - model_deployment/deploy.py
+  - model_deployment/teardown.py
+  - model_deployment/main.py
+  - model_deployment.deploy
+  - model_deployment.teardown
+  - model_deployment.main
