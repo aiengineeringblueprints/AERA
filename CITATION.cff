@@ -21,7 +21,7 @@ authors:
     given-names: Stefan
   # Author list is provisional; add orcid and affiliation per author once it is final.
 version: 0.1.0
-# date-released: "2026-12-01"   # set when v0.1.0 is tagged
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/aiengineeringblueprints/AERA"
 keywords:
