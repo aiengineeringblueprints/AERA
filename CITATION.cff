@@ -10,16 +10,8 @@ abstract: >-
 authors:
   - family-names: Weeger
     given-names: Nicolas
-  - family-names: Kachhadiya
-    given-names: Pradip
-  - family-names: Kistowski
-    name-particle: von
-    given-names: Jóakim
-  - family-names: Stiehl
-    given-names: Annika
-  - family-names: Geißelsöder
-    given-names: Stefan
-  # Author list is provisional; add orcid and affiliation per author once it is final.
+    orcid: "https://orcid.org/0009-0007-6342-0693"
+    affiliation: "Ansbach University of Applied Sciences"
 version: 0.1.0
 date-released: "2026-12-01"
 license: MIT
@@ -44,6 +36,15 @@ references:
     authors:
       - family-names: Weeger
         given-names: Nicolas
+      - family-names: Kachhadiya
+        given-names: Pradip
+      - family-names: Kistowski
+        name-particle: von
+        given-names: Jóakim
+      - family-names: Stiehl
+        given-names: Annika
+      - family-names: Geißelsöder
+        given-names: Stefan
 # Once the paper has a venue and DOI, add it as preferred-citation:
 # preferred-citation:
 #   type: conference-paper
